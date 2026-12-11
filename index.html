@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MijnBank</title>
+  <style>
+    body { font-family: sans-serif; padding: 32px 24px; text-align: center; }
+    a { display: inline-block; margin-top: 24px; padding: 16px 28px; background: #1a73e8;
+        color: #fff; border-radius: 10px; text-decoration: none; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <p>Bank gekoppeld. Ga terug naar de app.</p>
+  <a id="terug" href="#">Terug naar MijnBank</a>
+  <script>
+    var q = window.location.search.replace(/^\?/, "");
+    var target = "intent://callback?" + q +
+      "#Intent;scheme=mijnbank;package=nl.beau.mijnbank;end";
+    document.getElementById("terug").href = target;
+    window.location.href = target;
+  </script>
+</body>
+</html>
